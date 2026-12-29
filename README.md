@@ -31,7 +31,7 @@ HOST=0.0.0.0 PORT=8000 python app.py
 
 双击 `windows/download-video.bat`。第一次运行会自动用 winget 安装 yt-dlp 和 ffmpeg，等几分钟，只装这一次。
 
-之后粘贴视频链接回车，视频保存到「下载\视频下载」文件夹。可以连续下载，直接回车退出。
+之后粘贴视频链接回车，视频保存到「下载\VideoDownloads」文件夹。可以连续下载，直接回车退出。
 
 Windows 可能弹 SmartScreen 提示，点「更多信息 → 仍要运行」。
 
