@@ -7,7 +7,7 @@ if not exist "%TOOLS%" mkdir "%TOOLS%"
 
 if not exist "%TOOLS%\yt-dlp.exe" (
   echo First run: downloading yt-dlp engine, please wait...
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe' -OutFile '%TOOLS%\yt-dlp.exe'"
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe' -OutFile '%TOOLS%\yt-dlp.exe'"
 )
 if not exist "%TOOLS%\yt-dlp.exe" (
   echo.
@@ -19,7 +19,7 @@ if not exist "%TOOLS%\yt-dlp.exe" (
 
 if not exist "%TOOLS%\ffmpeg.exe" (
   echo Downloading ffmpeg for merging audio and video, please wait...
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip' -OutFile '%TOOLS%\ffmpeg.zip'; Expand-Archive -Force '%TOOLS%\ffmpeg.zip' '%TOOLS%\ffmpeg-extract'; $f=Get-ChildItem -Recurse '%TOOLS%\ffmpeg-extract' -Filter ffmpeg.exe | Select-Object -First 1; if ($f) { Copy-Item $f.FullName '%TOOLS%\ffmpeg.exe' }"
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip' -OutFile '%TOOLS%\ffmpeg.zip'; Expand-Archive -Force '%TOOLS%\ffmpeg.zip' '%TOOLS%\ffmpeg-extract'; $f=Get-ChildItem -Recurse '%TOOLS%\ffmpeg-extract' -Filter ffmpeg.exe | Select-Object -First 1; if ($f) { Copy-Item $f.FullName '%TOOLS%\ffmpeg.exe' }"
 )
 
 :loop
